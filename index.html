@@ -691,7 +691,14 @@ function memoPages(b){
   const paid=b.paidAmount??((b.method==="cash"||b.method==="online")?b.total:0);
   const due=Math.max(0,Math.round((b.total-paid)*100)/100);
   const rows=b.items.map((x,i)=>({sl:String(i+1),name:lang==="bn"?(x.bn||x.name):(x.name||x.bn),qty:enq(x.qty)+" "+(x.unit==="kg"?t("perkg"):t("pc")),rate:en(x.price),amt:en(x.price*x.qty)}));
-  const L=60,R=MW-60,X={sl:L+14,name:L+96,qtyR:700,rateR:850,amtR:R-14};
+  const L=60,R=MW-60,X={sl:L+14,name:L+96};
+  /* সংখ্যার দৈর্ঘ্য মেপে ঘরের মাপ ঠিক করা, যাতে বড় অঙ্কও একে অপরের সাথে না লাগে */
+  const mx=document.createElement("canvas").getContext("2d");
+  const wmax=(arr,font,min)=>{mx.font=font;return Math.max(min,...arr.map(a=>mx.measureText(a).width))};
+  const amtW=wmax(rows.map(r=>r.amt).concat([en(b.total),t("mAmt")]),"600 30px "+MF,110)+30;
+  const rateW=wmax(rows.map(r=>r.rate).concat([t("mRate")]),"500 29px "+MF,90)+34;
+  const qtyW=wmax(rows.map(r=>r.qty).concat([t("mQty")]),"500 29px "+MF,100)+30;
+  X.amtR=R-14;X.rateR=X.amtR-amtW;X.qtyR=X.rateR-rateW;X.nameMax=X.qtyR-qtyW-10;
   const pages=[];
   function mk(){
     const cv=document.createElement("canvas");cv.width=Math.round(MW*MS);cv.height=Math.round(MH*MS);const x=cv.getContext("2d");
@@ -743,7 +750,7 @@ function memoPages(b){
   const TOT_H=400,BOTTOM=MH-110;
   rows.forEach(r=>{
     pg.x.font="500 30px "+MF;
-    const lines=wrapText(pg.x,r.name,X.qtyR-120-X.name).slice(0,2);
+    const lines=wrapText(pg.x,r.name,X.nameMax-X.name).slice(0,2);
     const h=lines.length>1?92:62;
     if(y+h>BOTTOM){pg=mk();y=header(pg,false)+28;y=tableHead(pg,y)}
     const x=pg.x,base=y+(lines.length>1?40:41);
@@ -756,9 +763,11 @@ function memoPages(b){
   if(y+TOT_H>BOTTOM+60){pg=mk();y=header(pg,false)+28}
   {
     const x=pg.x;y+=44;
-    const bx=R-450;
+    mx.font="700 36px "+MF;const w1=mx.measureText(t("mTotal")).width+mx.measureText(mf(b.total)).width;
+    mx.font="700 30px "+MF;const w2=Math.max(mx.measureText(t("mPaid")).width+mx.measureText(mf(paid)).width,mx.measureText(t("mDue")).width+mx.measureText(mf(due)).width);
+    const BW=Math.min(R-L-20,Math.max(450,Math.max(w1,w2)+32+50)),bx=R-BW;
     const line=(lab,val,o={})=>{T(x,lab,bx+16,y,{s:o.s||30,w:o.w||500,c:o.c||INK});T(x,val,R-16,y,{s:o.s||30,w:o.w||600,c:o.c||INK,a:"right"});y+=o.step||52};
-    x.fillStyle=SOFT;x.beginPath();x.roundRect(bx,y-46,450,74,10);x.fill();
+    x.fillStyle=SOFT;x.beginPath();x.roundRect(bx,y-46,BW,74,10);x.fill();
     line(t("mTotal"),mf(b.total),{s:36,w:700,c:G,step:70});
     if(b.method==="udhaar"||due>0){line(t("mPaid"),mf(paid));line(t("mDue"),mf(due),{c:"#c0392b",w:700})}
     else{line(t("mPaid"),mf(paid))}

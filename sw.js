@@ -1,5 +1,5 @@
 /* দোকান হিসাব: অ্যাপের ফাইল জমিয়ে রাখে, যাতে নেট ছাড়াও অ্যাপ খোলে। ডেটা Firebase নিজেই জমায়। */
-const V = "dokan-hisab-v5";
+const V = "dokan-hisab-v6";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
