@@ -1,12 +1,12 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1e6b43"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="দোকান হিসাব"><title>দোকান হিসাব</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one-column phone app. Sticky header, content cards, fixed checkout bar and bottom tabs. Green ink with a saffron action colour, like a shop ledger. */
 :root{
   --bg:#eef3ee; --surface:#ffffff; --ink:#14281d; --muted:#5a6b60; --line:#d9e2da;
   --brand:#1e6b43; --brand-ink:#ffffff; --soft:#e2eee5; --accent:#e46f12; --accent-ink:#ffffff;
   --good:#1e8a4c; --warn:#a96a0a; --bad:#c0392b; --shadow:0 1px 2px rgba(20,40,29,.08),0 6px 18px rgba(20,40,29,.06);
-  --font:'Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font:'Noto Sans Bengali','Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0e1912; --surface:#16251c; --ink:#e7f0e9; --muted:#9bb0a2; --line:#27392d;
@@ -19,7 +19,7 @@
 
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 220px;font-variant-numeric:tabular-nums}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 .wrap{max-width:480px;margin:0 auto}
@@ -36,13 +36,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .chip-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px}
 .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;padding:0}
 
-h2{font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:600;margin:18px 2px 8px;text-transform:uppercase}
+h2{font-size:14px;letter-spacing:0;color:var(--muted);font-weight:700;margin:20px 2px 8px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .pad{padding:12px}
 .row{display:flex;align-items:center;gap:10px}
 .grow{flex:1;min-width:0}
 .muted{color:var(--muted)}
-.small{font-size:12.5px}
+.small{font-size:13.5px}
 .right{text-align:right}
 
 .btn{border:0;border-radius:11px;padding:11px 14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--soft);color:var(--ink)}
@@ -53,7 +53,7 @@ h2{font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:600;margin
 .btn.big{padding:14px 16px;font-size:16px;width:100%}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 input,select{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:10px 12px;min-width:0}
-label{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:10px 0 4px}
+label{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin:12px 0 5px}
 
 .scan{display:grid;gap:10px;padding:12px}
 .codebox{display:flex;gap:8px}
@@ -91,7 +91,7 @@ label{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:1
 
 nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);padding:0 max(8px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px)}
 nav .inner{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;font-size:12px;font-weight:600;color:var(--muted);height:64px;justify-content:center}
+nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;font-size:12.5px;font-weight:600;color:var(--muted);height:64px;justify-content:center}
 nav button[aria-current="true"]{color:var(--brand)}
 nav button[aria-current="true"] svg{stroke-width:2.4}
 
@@ -212,7 +212,7 @@ bn:{app:"দোকান হিসাব",sell:"বিল",items:"পণ্য",
  search:"পণ্য খুঁজুন",profit:"লাভ",sales:"বিক্রি",bills:"বিল",d7:"৭ দিন",d30:"৩০ দিন",today:"আজ",daily:"দিনের বিক্রি",bestsell:"বেশি বিক্রি হওয়া পণ্য",
  method:"পেমেন্টের ধরন",receive:"টাকা পেলাম",amount:"টাকার পরিমাণ",totalDue:"মোট বাকি",noDue:"কারও কাছে বাকি নেই",addCust:"নতুন গ্রাহক",phone:"ফোন (ঐচ্ছিক)",
  demo:"এগুলো নমুনা তথ্য। নিজের তথ্য দিয়ে শুরু করতে নমুনা মুছে ফেলুন।",clearDemo:"নমুনা মুছুন",settings:"সেটিংস",shop:"দোকানের নাম",reset:"সব তথ্য মুছে নতুন করে শুরু",
- close:"বন্ধ করুন",memoPdf:"মেমো PDF ডাউনলোড",shareMemo:"শেয়ার",memoMaking:"মেমো তৈরি হচ্ছে…",memoFail:"মেমো তৈরি করা যায়নি",shopPhone:"দোকানের ফোন নম্বর",shopAddr:"দোকানের ঠিকানা",memoNoteL:"মেমোর নিচের লেখা",thanks:"ধন্যবাদ! আবার আসবেন।",memoCash:"ক্যাশ মেমো",memoCredit:"বাকি মেমো",mNo:"মেমো নং",mDate:"তারিখ",mCust:"গ্রাহক",mPay:"পেমেন্ট",mSl:"ক্রম",mItem:"পণ্যের বিবরণ",mQty:"পরিমাণ",mRate:"দর",mAmt:"টাকা",mTotal:"সর্বমোট",mPaid:"জমা",mDue:"বাকি",mSignC:"গ্রাহকের স্বাক্ষর",mSignS:"বিক্রেতার স্বাক্ষর",mPage:"পৃষ্ঠা",mMob:"মোবাইল",mMade:"দোকান হিসাব অ্যাপ দিয়ে তৈরি",memoHint:"মেমোতে ঠিকানা ও ফোন নম্বর দিতে সেটিংসে (⚙) যান।",installApp:"ফোনে অ্যাপ হিসেবে ইনস্টল করুন",spamHint:"না পেলে স্প্যাম বা প্রমোশন ফোল্ডার দেখুন।",gave:"বাকি দিলাম",got:"টাকা পেলাম",willGet:"আপনি পাবেন",advance:"অগ্রিম জমা",noPhone:"ফোন নম্বর নেই",note:"বিবরণ (ঐচ্ছিক)",openBal:"আগের বাকি",openBalHint:"আগের বাকি (থাকলে)",history:"লেনদেনের তালিকা",bal:"মোট বাকি",paidNow:"বিলের সময় জমা",editCust:"গ্রাহকের তথ্য",noTrans:"এখনো কোনো লেনদেন নেই",searchCust:"নাম বা নম্বর দিয়ে খুঁজুন",sure:"মুছে ফেলবেন?",stock:"মজুত",stockHeld:"দোকানে মজুত পণ্যের মূল্য (কেনা দামে)",costVal:"কেনা দামে মজুত",retailVal:"বিক্রয় দামে মজুত",soldOut:"শেষ",noProducts:"এখনো কোনো পণ্য নেই। \"নতুন পণ্য\" চেপে দোকানের পণ্য যোগ করুন।",noItems:"আগে \"পণ্য\" ট্যাবে পণ্য যোগ করুন।",stockHint:"এখন দোকানে কতটা আছে",lowIn:"স্টকে আছে",loading:"লোড হচ্ছে…",authSub:"আপনার দোকানের হিসাব, নিজের অ্যাকাউন্টে নিরাপদ।",email:"ইমেইল",password:"পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)",signIn:"লগইন",signUp:"নতুন অ্যাকাউন্ট খুলুন",google:"Google দিয়ে চালিয়ে যান",forgot:"পাসওয়ার্ড ভুলে গেছেন?",resetSent:"পাসওয়ার্ড বদলের লিংক ইমেইলে পাঠানো হয়েছে",signOut:"লগআউট",syncCloud:"তথ্য আপনার অ্যাকাউন্টে জমা থাকে। যেকোনো ফোন থেকে লগইন করলে একই হিসাব পাবেন, নেট না থাকলেও চলে।",badEmail:"ইমেইল ঠিক নেই",noUser:"ইমেইল বা পাসওয়ার্ড ভুল",inUse:"এই ইমেইলে আগেই অ্যাকাউন্ট আছে",weak:"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন",netErr:"ইন্টারনেট নেই",authErr:"কিছু একটা ভুল হয়েছে, আবার চেষ্টা করুন",needEmail:"আগে ইমেইল লিখুন",pointCam:"বারকোড ফ্রেমের মাঝে ধরুন",done:"শেষ",camDenied:"ক্যামেরা চালু করা যায়নি। ছবি তুলে স্ক্যান করুন বা নম্বর লিখুন।",nothing:"এই সময়ে কোনো বিক্রি নেই",unitG:"গ্রাম",inStock:"পণ্য",items_n:"টি পণ্য",lastBills:"সাম্প্রতিক বিল",sync:"তথ্য এই অ্যাপের সাথে সংরক্ষিত থাকে",
+ close:"বন্ধ করুন",digitsL:"সংখ্যার ধরন",memoPdf:"মেমো PDF ডাউনলোড",shareMemo:"শেয়ার",memoMaking:"মেমো তৈরি হচ্ছে…",memoFail:"মেমো তৈরি করা যায়নি",shopPhone:"দোকানের ফোন নম্বর",shopAddr:"দোকানের ঠিকানা",memoNoteL:"মেমোর নিচের লেখা",thanks:"ধন্যবাদ! আবার আসবেন।",memoCash:"ক্যাশ মেমো",memoCredit:"বাকি মেমো",mNo:"মেমো নং",mDate:"তারিখ",mCust:"গ্রাহক",mPay:"পেমেন্ট",mSl:"ক্রম",mItem:"পণ্যের বিবরণ",mQty:"পরিমাণ",mRate:"দর",mAmt:"টাকা",mTotal:"সর্বমোট",mPaid:"জমা",mDue:"বাকি",mSignC:"গ্রাহকের স্বাক্ষর",mSignS:"বিক্রেতার স্বাক্ষর",mPage:"পৃষ্ঠা",mMob:"মোবাইল",mMade:"দোকান হিসাব অ্যাপ দিয়ে তৈরি",memoHint:"মেমোতে ঠিকানা ও ফোন নম্বর দিতে সেটিংসে (⚙) যান।",installApp:"ফোনে অ্যাপ হিসেবে ইনস্টল করুন",spamHint:"না পেলে স্প্যাম বা প্রমোশন ফোল্ডার দেখুন।",gave:"বাকি দিলাম",got:"টাকা পেলাম",willGet:"আপনি পাবেন",advance:"অগ্রিম জমা",noPhone:"ফোন নম্বর নেই",note:"বিবরণ (ঐচ্ছিক)",openBal:"আগের বাকি",openBalHint:"আগের বাকি (থাকলে)",history:"লেনদেনের তালিকা",bal:"মোট বাকি",paidNow:"বিলের সময় জমা",editCust:"গ্রাহকের তথ্য",noTrans:"এখনো কোনো লেনদেন নেই",searchCust:"নাম বা নম্বর দিয়ে খুঁজুন",sure:"মুছে ফেলবেন?",stock:"মজুত",stockHeld:"দোকানে মজুত পণ্যের মূল্য (কেনা দামে)",costVal:"কেনা দামে মজুত",retailVal:"বিক্রয় দামে মজুত",soldOut:"শেষ",noProducts:"এখনো কোনো পণ্য নেই। \"নতুন পণ্য\" চেপে দোকানের পণ্য যোগ করুন।",noItems:"আগে \"পণ্য\" ট্যাবে পণ্য যোগ করুন।",stockHint:"এখন দোকানে কতটা আছে",lowIn:"স্টকে আছে",loading:"লোড হচ্ছে…",authSub:"আপনার দোকানের হিসাব, নিজের অ্যাকাউন্টে নিরাপদ।",email:"ইমেইল",password:"পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)",signIn:"লগইন",signUp:"নতুন অ্যাকাউন্ট খুলুন",google:"Google দিয়ে চালিয়ে যান",forgot:"পাসওয়ার্ড ভুলে গেছেন?",resetSent:"পাসওয়ার্ড বদলের লিংক ইমেইলে পাঠানো হয়েছে",signOut:"লগআউট",syncCloud:"তথ্য আপনার অ্যাকাউন্টে জমা থাকে। যেকোনো ফোন থেকে লগইন করলে একই হিসাব পাবেন, নেট না থাকলেও চলে।",badEmail:"ইমেইল ঠিক নেই",noUser:"ইমেইল বা পাসওয়ার্ড ভুল",inUse:"এই ইমেইলে আগেই অ্যাকাউন্ট আছে",weak:"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন",netErr:"ইন্টারনেট নেই",authErr:"কিছু একটা ভুল হয়েছে, আবার চেষ্টা করুন",needEmail:"আগে ইমেইল লিখুন",pointCam:"বারকোড ফ্রেমের মাঝে ধরুন",done:"শেষ",camDenied:"ক্যামেরা চালু করা যায়নি। ছবি তুলে স্ক্যান করুন বা নম্বর লিখুন।",nothing:"এই সময়ে কোনো বিক্রি নেই",unitG:"গ্রাম",inStock:"পণ্য",items_n:"টি পণ্য",lastBills:"সাম্প্রতিক বিল",sync:"তথ্য এই অ্যাপের সাথে সংরক্ষিত থাকে",
  ledger:"লেনদেন",chips:"তালিকা",pcs:"পিস",delq:"মুছে ফেলবেন?",yes:"হ্যাঁ, মুছুন",none:"কিছু পাওয়া যায়নি",needName:"নাম ও দাম দিন",dupCode:"এই বারকোড আগে থেকেই আছে"},
 en:{app:"Dokan Hisab",sell:"Bill",items:"Items",due:"Due",report:"Report",scan:"Scan barcode",code:"Barcode number",find:"Search item name",
  quick:"Quick add",cart:"This bill",emptyCart:"No items yet. Scan a barcode or tap an item above.",
@@ -225,12 +225,15 @@ en:{app:"Dokan Hisab",sell:"Bill",items:"Items",due:"Due",report:"Report",scan:"
  search:"Search items",profit:"Profit",sales:"Sales",bills:"Bills",d7:"7 days",d30:"30 days",today:"Today",daily:"Daily sales",bestsell:"Best sellers",
  method:"Payment split",receive:"Receive",amount:"Amount",totalDue:"Total due",noDue:"Nobody owes you",addCust:"New customer",phone:"Phone (optional)",
  demo:"This is sample data. Clear it to start with your own.",clearDemo:"Clear sample",settings:"Settings",shop:"Shop name",reset:"Erase everything and start over",
- close:"Close",memoPdf:"Download memo PDF",shareMemo:"Share",memoMaking:"Making memo…",memoFail:"Could not make the memo",shopPhone:"Shop phone number",shopAddr:"Shop address",memoNoteL:"Line at the bottom of memo",thanks:"Thank you! Visit again.",memoCash:"Cash Memo",memoCredit:"Credit Memo",mNo:"Memo no.",mDate:"Date",mCust:"Customer",mPay:"Payment",mSl:"SL",mItem:"Item",mQty:"Qty",mRate:"Rate",mAmt:"Amount",mTotal:"Grand total",mPaid:"Paid",mDue:"Due",mSignC:"Customer signature",mSignS:"Seller signature",mPage:"Page",mMob:"Mobile",mMade:"Made with Dokan Hisab",memoHint:"Add your address and phone in Settings (⚙) to show them on the memo.",installApp:"Install as an app on this phone",spamHint:"If you do not see it, check your spam or promotions folder.",gave:"Gave on credit",got:"Got payment",willGet:"You will get",advance:"Advance paid",noPhone:"No phone number",note:"Note (optional)",openBal:"Previous due",openBalHint:"Previous due (if any)",history:"Transactions",bal:"Balance",paidNow:"Paid at billing",editCust:"Customer details",noTrans:"No transactions yet",searchCust:"Search name or number",sure:"Delete?",stock:"Stock",stockHeld:"Value of stock in shop (at cost)",costVal:"Stock at cost",retailVal:"Stock at selling price",soldOut:"Out",noProducts:"No items yet. Tap \"New item\" to add your shop's products.",noItems:"Add items in the Items tab first.",stockHint:"How much is in the shop now",lowIn:"In stock",loading:"Loading…",authSub:"Your shop ledger, safe in your own account.",email:"Email",password:"Password (min 6 characters)",signIn:"Sign in",signUp:"Create account",google:"Continue with Google",forgot:"Forgot password?",resetSent:"Password reset link sent to your email",signOut:"Sign out",syncCloud:"Data is stored in your account. Sign in on any phone to see the same ledger. Works offline too.",badEmail:"Invalid email",noUser:"Wrong email or password",inUse:"An account with this email already exists",weak:"Use a password of at least 6 characters",netErr:"No internet",authErr:"Something went wrong, try again",needEmail:"Enter your email first",pointCam:"Hold the barcode inside the frame",done:"Done",camDenied:"Could not start the camera. Take a photo or type the number.",nothing:"No sales in this period",unitG:"g",inStock:"items",items_n:"items",lastBills:"Recent bills",sync:"Data is saved with this app",
+ close:"Close",digitsL:"Number style",memoPdf:"Download memo PDF",shareMemo:"Share",memoMaking:"Making memo…",memoFail:"Could not make the memo",shopPhone:"Shop phone number",shopAddr:"Shop address",memoNoteL:"Line at the bottom of memo",thanks:"Thank you! Visit again.",memoCash:"Cash Memo",memoCredit:"Credit Memo",mNo:"Memo no.",mDate:"Date",mCust:"Customer",mPay:"Payment",mSl:"SL",mItem:"Item",mQty:"Qty",mRate:"Rate",mAmt:"Amount",mTotal:"Grand total",mPaid:"Paid",mDue:"Due",mSignC:"Customer signature",mSignS:"Seller signature",mPage:"Page",mMob:"Mobile",mMade:"Made with Dokan Hisab",memoHint:"Add your address and phone in Settings (⚙) to show them on the memo.",installApp:"Install as an app on this phone",spamHint:"If you do not see it, check your spam or promotions folder.",gave:"Gave on credit",got:"Got payment",willGet:"You will get",advance:"Advance paid",noPhone:"No phone number",note:"Note (optional)",openBal:"Previous due",openBalHint:"Previous due (if any)",history:"Transactions",bal:"Balance",paidNow:"Paid at billing",editCust:"Customer details",noTrans:"No transactions yet",searchCust:"Search name or number",sure:"Delete?",stock:"Stock",stockHeld:"Value of stock in shop (at cost)",costVal:"Stock at cost",retailVal:"Stock at selling price",soldOut:"Out",noProducts:"No items yet. Tap \"New item\" to add your shop's products.",noItems:"Add items in the Items tab first.",stockHint:"How much is in the shop now",lowIn:"In stock",loading:"Loading…",authSub:"Your shop ledger, safe in your own account.",email:"Email",password:"Password (min 6 characters)",signIn:"Sign in",signUp:"Create account",google:"Continue with Google",forgot:"Forgot password?",resetSent:"Password reset link sent to your email",signOut:"Sign out",syncCloud:"Data is stored in your account. Sign in on any phone to see the same ledger. Works offline too.",badEmail:"Invalid email",noUser:"Wrong email or password",inUse:"An account with this email already exists",weak:"Use a password of at least 6 characters",netErr:"No internet",authErr:"Something went wrong, try again",needEmail:"Enter your email first",pointCam:"Hold the barcode inside the frame",done:"Done",camDenied:"Could not start the camera. Take a photo or type the number.",nothing:"No sales in this period",unitG:"g",inStock:"items",items_n:"items",lastBills:"Recent bills",sync:"Data is saved with this app",
  ledger:"Ledger",chips:"List",pcs:"pcs",delq:"Delete this item?",yes:"Yes, delete",none:"Nothing found",needName:"Enter a name and price",dupCode:"This barcode already exists"}
 };
 let S=null, lang="bn", tab="sell", cart=[], dbDoc=null, dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/plain"}));a.download=filename;document.body.appendChild(a);a.click();a.remove()}}, range=7, scanCtx="sell", ready=false;
 const t=k=>(T[lang][k]??k);
-const num=(n,d=2)=>Number(n||0).toLocaleString(lang==="bn"?"bn-BD":"en-US",{maximumFractionDigits:d});
+let digitsBn=false;
+const LOC=()=>lang==="bn"?(digitsBn?"bn-BD":"bn-BD-u-nu-latn"):"en-GB";
+const NLOC=()=>(lang==="bn"&&digitsBn)?"bn-BD":"en-US";
+const num=(n,d=2)=>Number(n||0).toLocaleString(NLOC(),{maximumFractionDigits:d});
 const money=n=>n<0?"-৳"+num(-n):"৳"+num(n);
 const pname=p=>lang==="bn"?(p.bn||p.name):(p.name||p.bn);
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -238,6 +241,7 @@ const dkey=ts=>{const d=new Date(ts);return d.getFullYear()+"-"+String(d.getMont
 
 /* ---------- data ---------- */
 const KEY="dokan-hisab-v1";
+try{digitsBn=localStorage.getItem(KEY+"-digits")==="bn"}catch(e){}
 function seed(){return {at:0,shop:"আমার দোকান",pay:"",nextNo:1,products:[],customers:[],bills:[],pays:[],purchases:[],expenses:[]}}
 function load(){
   try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&o.products){o.purchases=o.purchases||[];o.expenses=o.expenses||[];
@@ -410,7 +414,7 @@ function udhaarSheet(){
 }
 const methodName=m=>({cash:t("cash"),online:t("online"),udhaar:t("udhaar")}[m]);
 function billText(b){
-  const L=[S.shop,`${t("billNo")} ${b.no} · ${new Date(b.ts).toLocaleString(lang==="bn"?"bn-BD":"en-GB",{dateStyle:"medium",timeStyle:"short"})}`,"----------------"];
+  const L=[S.shop,`${t("billNo")} ${b.no} · ${new Date(b.ts).toLocaleString(LOC(),{dateStyle:"medium",timeStyle:"short"})}`,"----------------"];
   b.items.forEach(x=>L.push(`${lang==="bn"?(x.bn||x.name):x.name}  ${num(x.qty,3)} ${x.unit==="kg"?t("perkg"):t("pc")} × ${num(x.price)} = ${num(x.price*x.qty)}`));
   L.push("----------------",`${t("total")}: ${money(b.total)}`);
   const c=b.cid&&S.customers.find(z=>z.id===b.cid);
@@ -418,7 +422,7 @@ function billText(b){
 }
 function receipt(b){
   const c=b.cid&&S.customers.find(z=>z.id===b.cid);
-  sheet(`<h3>${esc(S.shop)}</h3><div class="muted small">${t("billNo")} ${num(b.no,0)} · ${new Date(b.ts).toLocaleString(lang==="bn"?"bn-BD":"en-GB",{dateStyle:"medium",timeStyle:"short"})}</div>
+  sheet(`<h3>${esc(S.shop)}</h3><div class="muted small">${t("billNo")} ${num(b.no,0)} · ${new Date(b.ts).toLocaleString(LOC(),{dateStyle:"medium",timeStyle:"short"})}</div>
    <div class="receipt" style="margin-top:10px">
    ${b.items.map(x=>`<div class="r"><span>${esc(lang==="bn"?(x.bn||x.name):x.name)} <span class="muted">${num(x.qty,3)} ${x.unit==="kg"?t("perkg"):t("pc")} × ${num(x.price)}</span></span><b>${money(x.price*x.qty)}</b></div>`).join("")}
    <hr><div class="r"><b>${t("total")}</b><b style="font-size:18px">${money(b.total)}</b></div>
@@ -550,7 +554,7 @@ function custLedger(cid){
   S.bills.forEach(b=>{if(b.cid!==cid)return;ev.push({ts:b.ts,label:`${t("billNo")} ${num(b.no,0)}`,debit:b.total,credit:0});const pd=Math.min(b.total,b.paidAmount||0);if(pd>0)ev.push({ts:b.ts+1,label:t("paidNow"),debit:0,credit:pd})});
   S.pays.forEach(p=>{if(p.cid!==cid)return;const g=p.type==="gave";ev.push({ts:p.ts,label:p.note||(g?t("gave"):t("got")),debit:g?p.amt:0,credit:g?0:p.amt,pid:p.id,tag:g?t("gave"):t("got")})});
   ev.sort((a,b)=>a.ts-b.ts);let bal=0;ev.forEach(e=>{bal+=e.debit-e.credit;e.bal=Math.round(bal*100)/100});
-  const d=dueOf(cid),dt=ts=>new Date(ts).toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",year:"numeric"});
+  const d=dueOf(cid),dt=ts=>new Date(ts).toLocaleDateString(LOC(),{day:"numeric",month:"short",year:"numeric"});
   sheet(`<div class="row"><div class="grow"><h3 style="margin:0">${esc(c.name)}</h3><div class="muted small">${c.phone?`<a href="tel:${esc(c.phone)}" style="color:inherit">${esc(c.phone)}</a>`:t("noPhone")}</div></div><button class="icon-btn" data-act="editcust" data-id="${cid}" aria-label="${t("editCust")}">${ic("edit",18)}</button><button class="icon-btn" data-act="close" aria-label="${t("close")}">${ic("x",18)}</button></div>
    <div class="card pad" style="margin-top:12px;text-align:center"><div class="muted small">${d>=0?t("willGet"):t("advance")}</div><div class="bigamt" style="color:${d>0?"var(--bad)":"var(--good)"}">${money(Math.abs(d))}</div></div>
    <div class="two stack"><button class="btn accent" data-act="entry" data-k="gave" data-id="${cid}">${ic("plus",18)}${t("gave")}</button><button class="btn primary" data-act="entry" data-k="got" data-id="${cid}">${ic("check",18)}${t("got")}</button></div>
@@ -589,7 +593,7 @@ function viewReport(){
   <h2>${t("daily")}</h2><div class="card pad">${svg}</div>
   <h2>${t("method")}</h2><div class="card pad">${["cash","online","udhaar"].map(m=>`<div style="margin-bottom:8px"><div class="row"><span class="grow">${methodName(m)}</span><b>${money(meth[m])}</b></div><div class="bar"><i style="width:${sales?meth[m]/sales*100:0}%"></i></div></div>`).join("")}</div>
   <h2>${t("bestsell")}</h2><div class="card pad">${top.length?top.map(p=>`<div style="margin-bottom:8px"><div class="row"><span class="grow">${esc(p.n)}</span><b>${money(p.v)}</b></div><div class="bar"><i style="width:${p.v/tmax*100}%"></i></div></div>`).join(""):`<div class="muted">${t("nothing")}</div>`}</div>
-  <h2>${t("lastBills")}</h2><div class="card">${recent.map(b=>`<div class="li" data-act="openbill" data-id="${b.id}" style="cursor:pointer"><div class="grow"><b>${t("billNo")} ${num(b.no,0)}</b><div class="muted small">${new Date(b.ts).toLocaleString(lang==="bn"?"bn-BD":"en-GB",{dateStyle:"medium",timeStyle:"short"})} · ${methodName(b.method)}</div></div><b>${money(b.total)}</b></div>`).join("")||`<div class="empty">${t("nothing")}</div>`}</div>
+  <h2>${t("lastBills")}</h2><div class="card">${recent.map(b=>`<div class="li" data-act="openbill" data-id="${b.id}" style="cursor:pointer"><div class="grow"><b>${t("billNo")} ${num(b.no,0)}</b><div class="muted small">${new Date(b.ts).toLocaleString(LOC(),{dateStyle:"medium",timeStyle:"short"})} · ${methodName(b.method)}</div></div><b>${money(b.total)}</b></div>`).join("")||`<div class="empty">${t("nothing")}</div>`}</div>
   ${hasDemo?`<div class="banner"><span class="grow">${t("demo")}</span><button class="btn" data-act="cleardemo">${t("clearDemo")}</button></div>`:""}`;
 }
 
@@ -605,7 +609,7 @@ function render(){
   if(cloud&&!ready){$("#main").innerHTML=`<div class="empty">${t("loading")}</div>`;$("#checkout").innerHTML="";return}
   document.documentElement.lang=lang==="bn"?"bn":"en";
   $("#shopname").textContent=S.shop||t("app");
-  $("#datestr").textContent=new Date().toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{weekday:"long",day:"numeric",month:"long"});
+  $("#datestr").textContent=new Date().toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"});
   $("#langbtn").textContent=lang==="bn"?"EN":"বাংলা";
   $("#logo").innerHTML=ic("bill",20);$("#setbtn").innerHTML=ic("gear",18);
   $("#tabs").innerHTML=[["sell","bill"],["items","box"],["ledger","ledger"],["due","user"],["report","chart"]].map(([k,i])=>`<button data-act="tab" data-t="${k}" aria-current="${tab===k}">${ic(i,22)}${t(k)}</button>`).join("");
@@ -665,114 +669,109 @@ document.addEventListener("keydown",e=>{
 document.addEventListener("input",e=>{if(e.target.id==="q")fillResults();if(e.target.id==="dq"){dueQ=e.target.value;$("#duelist").innerHTML=dueList()}});
 $("#file").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";readPhoto(f)});
 /* ---------- মেমো PDF ---------- */
-const MW=1050,MH=1485; /* A5 পোর্ট্রেট, ছবির মাপ */
-const MF='"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif';
+const MW=1050,MH=1485,MS=1.6; /* A5 পোর্ট্রেট। MS দিয়ে ছবি তীক্ষ্ণ করা হয় */
+const MF='"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif';
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const en=(n,d=2)=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const enq=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:3});
+const mf=n=>"৳"+en(n);
+function memoDate(ts){const d=new Date(ts);let h=d.getHours();const ap=h>=12?"PM":"AM";h=h%12||12;return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()+", "+h+":"+String(d.getMinutes()).padStart(2,"0")+" "+ap}
 function wrapText(ctx,text,maxW){
   const words=String(text||"").split(/\s+/).filter(Boolean),lines=[];let cur="";
   for(const w of words){const test=cur?cur+" "+w:w;if(ctx.measureText(test).width>maxW&&cur){lines.push(cur);cur=w}else cur=test}
   if(cur)lines.push(cur);return lines;
 }
 async function memoFonts(){
-  try{await Promise.race([Promise.all([document.fonts.load('700 30px "Hind Siliguri"',"দোকান মেমো ৳০১২৩৪৫৬৭৮৯"),document.fonts.load('500 30px "Hind Siliguri"',"দোকান মেমো ৳০১২৩৪৫৬৭৮৯")]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  const sample="দোকান মেমো ৳ 0123456789 Abc";
+  try{await Promise.race([Promise.all([400,500,600,700].map(w=>document.fonts.load(w+' 30px "Noto Sans Bengali"',sample))),new Promise(r=>setTimeout(r,4000))])}catch(e){}
 }
-const nf=n=>Number(n||0).toLocaleString(lang==="bn"?"bn-BD":"en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const mf=n=>"৳"+nf(n);
 function memoPages(b){
-  const G="#1e6b43",INK="#14281d",MUT="#5a6b60",LINE="#cfd9d1",SOFT="#e2eee5";
+  const G="#1e6b43",INK="#101b14",MUT="#4d5d53",LINE="#c6d2c9",SOFT="#e2eee5";
   const cust=b.cid&&S.customers.find(z=>z.id===b.cid);
   const paid=b.paidAmount??((b.method==="cash"||b.method==="online")?b.total:0);
   const due=Math.max(0,Math.round((b.total-paid)*100)/100);
-  const rows=b.items.map((x,i)=>({sl:num(i+1,0),name:lang==="bn"?(x.bn||x.name):(x.name||x.bn),qty:num(x.qty,3)+" "+(x.unit==="kg"?t("perkg"):t("pc")),rate:nf(x.price),amt:nf(x.price*x.qty)}));
-  const L=60,R=MW-60,X={sl:L+10,name:L+90,qty:560,rate:735,amt:R-10};
+  const rows=b.items.map((x,i)=>({sl:String(i+1),name:lang==="bn"?(x.bn||x.name):(x.name||x.bn),qty:enq(x.qty)+" "+(x.unit==="kg"?t("perkg"):t("pc")),rate:en(x.price),amt:en(x.price*x.qty)}));
+  const L=60,R=MW-60,X={sl:L+14,name:L+96,qtyR:700,rateR:850,amtR:R-14};
   const pages=[];
-  const dateStr=new Date(b.ts).toLocaleString(lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit"});
   function mk(){
-    const cv=document.createElement("canvas");cv.width=MW;cv.height=MH;const x=cv.getContext("2d");
-    x.fillStyle="#fff";x.fillRect(0,0,MW,MH);x.textBaseline="alphabetic";
+    const cv=document.createElement("canvas");cv.width=Math.round(MW*MS);cv.height=Math.round(MH*MS);const x=cv.getContext("2d");
+    x.scale(MS,MS);x.fillStyle="#fff";x.fillRect(0,0,MW,MH);x.textBaseline="alphabetic";
     x.strokeStyle=G;x.lineWidth=5;x.beginPath();x.roundRect(22,22,MW-44,MH-44,22);x.stroke();
     x.lineWidth=1.5;x.beginPath();x.roundRect(36,36,MW-72,MH-72,14);x.stroke();
-    const pg={cv,x,y:0};pages.push(pg);return pg;
+    const pg={cv,x};pages.push(pg);return pg;
   }
-  const T=(x,str,px,py,o={})=>{x.font=(o.w||500)+" "+(o.s||28)+"px "+MF;x.fillStyle=o.c||INK;x.textAlign=o.a||"left";x.fillText(str,px,py)};
+  const T=(x,str,px,py,o={})=>{x.font=(o.w||500)+" "+(o.s||30)+"px "+MF;x.fillStyle=o.c||INK;x.textAlign=o.a||"left";x.fillText(str,px,py)};
   function header(pg,first){
-    const x=pg.x;let y=36;
-    x.save();x.beginPath();x.roundRect(36,36,MW-72,10,0);x.restore();
-    /* সবুজ ব্যান্ড */
-    let nameSize=first?60:40;x.font="700 "+nameSize+"px "+MF;
+    const x=pg.x;
+    let nameSize=first?62:42;x.font="700 "+nameSize+"px "+MF;
     while(x.measureText(S.shop||t("app")).width>MW-200&&nameSize>28){nameSize-=2;x.font="700 "+nameSize+"px "+MF}
-    const addr=first?wrapText((x.font="500 27px "+MF,x),S.addr||"",MW-220):[];
-    const bandH=first?(40+nameSize+16+addr.length*38+((S.phone)?42:0)+22):(30+nameSize+18);
+    x.font="500 30px "+MF;
+    const addr=first?wrapText(x,S.addr||"",MW-220):[];
+    const bandH=first?(44+nameSize+18+addr.length*42+(S.phone?50:0)+26):(32+nameSize+22);
     x.fillStyle=G;x.beginPath();x.roundRect(36,36,MW-72,bandH,[14,14,0,0]);x.fill();
-    y=36+30+nameSize*0.82;
+    let y=36+34+nameSize*0.8;
     T(x,S.shop||t("app"),MW/2,y,{w:700,s:nameSize,c:"#fff",a:"center"});
-    y+=first?24:0;
     if(first){
-      addr.forEach(l=>{y+=38;T(x,l,MW/2,y-6,{s:27,c:"#e8f4ec",a:"center"})});
-      if(S.phone){y+=42;T(x,t("mMob")+": "+S.phone,MW/2,y-6,{w:600,s:29,c:"#fff",a:"center"})}
+      addr.forEach(l=>{y+=42;T(x,l,MW/2,y,{w:500,s:30,c:"#eaf5ee",a:"center"})});
+      if(S.phone){y+=50;T(x,t("mMob")+": "+S.phone,MW/2,y,{w:600,s:32,c:"#fff",a:"center"})}
     }
-    y=36+bandH;
-    return y;
+    return 36+bandH;
   }
   function metaBlock(pg,y){
     const x=pg.x;
-    /* শিরোনাম পিল */
     const title=b.method==="udhaar"?t("memoCredit"):t("memoCash");
-    x.font="700 34px "+MF;const tw=x.measureText(title).width+90;
-    x.fillStyle="#fff";x.strokeStyle=G;x.lineWidth=3;x.beginPath();x.roundRect(MW/2-tw/2,y+26,tw,60,30);x.fill();x.stroke();
-    T(x,title,MW/2,y+68,{w:700,s:34,c:G,a:"center"});
-    y+=124;
-    T(x,t("mNo")+": "+num(b.no,0),L+10,y,{w:700,s:30});
-    T(x,t("mDate")+": "+dateStr,R-10,y,{s:28,a:"right"});
-    y+=46;
-    T(x,t("mCust")+": "+(cust?cust.name+(cust.phone?" ("+cust.phone+")":""):(lang==="bn"?"নগদ গ্রাহক":"Walk-in customer")),L+10,y,{s:28});
-    T(x,t("mPay")+": "+methodName(b.method),R-10,y,{s:28,a:"right"});
-    return y+30;
+    x.font="700 36px "+MF;const tw=x.measureText(title).width+100;
+    x.fillStyle="#fff";x.strokeStyle=G;x.lineWidth=3;x.beginPath();x.roundRect(MW/2-tw/2,y+28,tw,66,33);x.fill();x.stroke();
+    T(x,title,MW/2,y+74,{w:700,s:36,c:G,a:"center"});
+    y+=128;
+    T(x,t("mNo")+": "+b.no,L+14,y,{w:700,s:31});
+    T(x,t("mDate")+": "+memoDate(b.ts),R-14,y,{w:500,s:30,a:"right"});
+    y+=50;
+    T(x,t("mCust")+": "+(cust?cust.name+(cust.phone?" ("+cust.phone+")":""):(lang==="bn"?"নগদ গ্রাহক":"Walk-in customer")),L+14,y,{s:30});
+    T(x,t("mPay")+": "+methodName(b.method),R-14,y,{s:30,a:"right"});
+    return y+34;
   }
   function tableHead(pg,y){
-    const x=pg.x;x.fillStyle=SOFT;x.fillRect(L,y,R-L,58);
-    x.strokeStyle=G;x.lineWidth=2;x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.moveTo(L,y+58);x.lineTo(R,y+58);x.stroke();
-    const by=y+39;
-    T(x,t("mSl"),X.sl,by,{w:700,s:26,c:G});T(x,t("mItem"),X.name,by,{w:700,s:26,c:G});
-    T(x,t("mQty"),X.qty+110,by,{w:700,s:26,c:G,a:"right"});T(x,t("mRate"),X.rate+90,by,{w:700,s:26,c:G,a:"right"});T(x,t("mAmt"),X.amt,by,{w:700,s:26,c:G,a:"right"});
-    return y+58;
+    const x=pg.x;x.fillStyle=SOFT;x.fillRect(L,y,R-L,64);
+    x.strokeStyle=G;x.lineWidth=2;x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.moveTo(L,y+64);x.lineTo(R,y+64);x.stroke();
+    const by=y+43;
+    T(x,t("mSl"),X.sl,by,{w:700,s:27,c:G});T(x,t("mItem"),X.name,by,{w:700,s:27,c:G});
+    T(x,t("mQty"),X.qtyR,by,{w:700,s:27,c:G,a:"right"});T(x,t("mRate"),X.rateR,by,{w:700,s:27,c:G,a:"right"});T(x,t("mAmt"),X.amtR,by,{w:700,s:27,c:G,a:"right"});
+    return y+64;
   }
-  /* প্রথম পাতা */
-  let pg=mk();let y=header(pg,true);y=metaBlock(pg,y);y=tableHead(pg,y+4);
-  const TOT_H=430,BOTTOM=MH-110;
-  rows.forEach((r,i)=>{
-    pg.x.font="500 28px "+MF;
-    const lines=wrapText(pg.x,r.name,X.qty-X.name-20).slice(0,2);
-    const h=lines.length>1?84:60;
-    if(y+h>BOTTOM){pg=mk();y=header(pg,false)+26;y=tableHead(pg,y)}
-    const x=pg.x,base=y+(lines.length>1?36:39);
-    T(x,r.sl,X.sl,base,{s:27,c:MUT});
-    lines.forEach((l,k)=>T(x,l,X.name,base+k*34,{s:28}));
-    T(x,r.qty,X.qty+110,base,{s:27,a:"right"});T(x,r.rate,X.rate+90,base,{s:27,a:"right"});T(x,r.amt,X.amt,base,{w:600,s:28,a:"right"});
-    x.strokeStyle=LINE;x.lineWidth=1.2;x.beginPath();x.moveTo(L,y+h);x.lineTo(R,y+h);x.stroke();
+  let pg=mk();let y=header(pg,true);y=metaBlock(pg,y);y=tableHead(pg,y+6);
+  const TOT_H=400,BOTTOM=MH-110;
+  rows.forEach(r=>{
+    pg.x.font="500 30px "+MF;
+    const lines=wrapText(pg.x,r.name,X.qtyR-120-X.name).slice(0,2);
+    const h=lines.length>1?92:62;
+    if(y+h>BOTTOM){pg=mk();y=header(pg,false)+28;y=tableHead(pg,y)}
+    const x=pg.x,base=y+(lines.length>1?40:41);
+    T(x,r.sl,X.sl,base,{s:28,c:MUT});
+    lines.forEach((l,k)=>T(x,l,X.name,base+k*38,{w:500,s:30}));
+    T(x,r.qty,X.qtyR,base,{s:29,a:"right"});T(x,r.rate,X.rateR,base,{s:29,a:"right"});T(x,r.amt,X.amtR,base,{w:600,s:30,a:"right"});
+    x.strokeStyle=LINE;x.lineWidth=1.4;x.beginPath();x.moveTo(L,y+h);x.lineTo(R,y+h);x.stroke();
     y+=h;
   });
-  if(y+TOT_H>BOTTOM+60){pg=mk();y=header(pg,false)+26}
-  /* মোট */
+  if(y+TOT_H>BOTTOM+60){pg=mk();y=header(pg,false)+28}
   {
-    const x=pg.x;y+=34;
-    const bx=R-420;
-    const line=(lab,val,o={})=>{T(x,lab,bx+14,y,{s:o.s||28,w:o.w||500,c:o.c||INK});T(x,val,R-14,y,{s:o.s||28,w:o.w||600,c:o.c||INK,a:"right"});y+=o.step||46};
-    x.fillStyle=SOFT;x.beginPath();x.roundRect(bx,y-40,420,64,10);x.fill();
-    line(t("mTotal"),mf(b.total),{s:34,w:700,c:G,step:62});
+    const x=pg.x;y+=44;
+    const bx=R-450;
+    const line=(lab,val,o={})=>{T(x,lab,bx+16,y,{s:o.s||30,w:o.w||500,c:o.c||INK});T(x,val,R-16,y,{s:o.s||30,w:o.w||600,c:o.c||INK,a:"right"});y+=o.step||52};
+    x.fillStyle=SOFT;x.beginPath();x.roundRect(bx,y-46,450,74,10);x.fill();
+    line(t("mTotal"),mf(b.total),{s:36,w:700,c:G,step:70});
     if(b.method==="udhaar"||due>0){line(t("mPaid"),mf(paid));line(t("mDue"),mf(due),{c:"#c0392b",w:700})}
     else{line(t("mPaid"),mf(paid))}
-    /* স্বাক্ষর */
-    y=Math.max(y+70,MH-300);
-    x.strokeStyle=MUT;x.lineWidth=1.5;x.setLineDash([6,6]);
-    x.beginPath();x.moveTo(L+10,y);x.lineTo(L+290,y);x.moveTo(R-290,y);x.lineTo(R-10,y);x.stroke();x.setLineDash([]);
-    T(x,t("mSignC"),L+150,y+34,{s:24,c:MUT,a:"center"});T(x,t("mSignS"),R-150,y+34,{s:24,c:MUT,a:"center"});
+    y=Math.max(y+56,MH-300);
+    x.strokeStyle=MUT;x.lineWidth=1.6;x.setLineDash([7,7]);
+    x.beginPath();x.moveTo(L+14,y);x.lineTo(L+300,y);x.moveTo(R-300,y);x.lineTo(R-14,y);x.stroke();x.setLineDash([]);
+    T(x,t("mSignC"),L+157,y+38,{s:26,c:MUT,a:"center"});T(x,t("mSignS"),R-157,y+38,{s:26,c:MUT,a:"center"});
     const note=S.memoNote===undefined?t("thanks"):S.memoNote;
-    if(note)T(x,note,MW/2,y+110,{w:700,s:32,c:G,a:"center"});
+    if(note)T(x,note,MW/2,y+110,{w:700,s:34,c:G,a:"center"});
   }
-  /* পাতার নিচের লেখা */
   pages.forEach((p,i)=>{
-    T(p.x,t("mMade"),L+10,MH-62,{s:20,c:"#8a9a90"});
-    if(pages.length>1)T(p.x,t("mPage")+" "+num(i+1,0)+"/"+num(pages.length,0),R-10,MH-62,{s:20,c:"#8a9a90",a:"right"});
+    T(p.x,t("mMade"),L+14,MH-62,{s:22,c:"#7d8d83"});
+    if(pages.length>1)T(p.x,t("mPage")+" "+(i+1)+"/"+pages.length,R-14,MH-62,{s:22,c:"#7d8d83",a:"right"});
   });
   return pages.map(p=>p.cv);
 }
@@ -799,7 +798,7 @@ function pdfFromJpegs(pages){
 async function memoFile(b){
   await memoFonts();
   const cvs=memoPages(b);
-  const jp=cvs.map(cv=>{const d=atob(cv.toDataURL("image/jpeg",0.92).split(",")[1]);const u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i);return{bytes:u,w:cv.width,h:cv.height}});
+  const jp=cvs.map(cv=>{const d=atob(cv.toDataURL("image/jpeg",0.93).split(",")[1]);const u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i);return{bytes:u,w:cv.width,h:cv.height}});
   const blob=pdfFromJpegs(jp);
   return new File([blob],"memo-"+b.no+".pdf",{type:"application/pdf"});
 }
@@ -811,6 +810,7 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredIns
 window.addEventListener("appinstalled",()=>{deferredInstall=null});
 function settings(){
   sheet(`<h3>${t("settings")}</h3>
+   ${lang==="bn"?`<label>${t("digitsL")}</label><div class="seg" id="s_dig"><button type="button" data-d="en" aria-pressed="${!digitsBn}">123</button><button type="button" data-d="bn" aria-pressed="${digitsBn}">১২৩</button></div>`:""}
    <label for="s_shop">${t("shop")}</label><input id="s_shop" value="${esc(S.shop)}">
    <label for="s_phone">${t("shopPhone")}</label><input id="s_phone" type="tel" inputmode="tel" value="${esc(S.phone||"")}">
    <label for="s_addr">${t("shopAddr")}</label><input id="s_addr" value="${esc(S.addr||"")}">
@@ -819,7 +819,7 @@ function settings(){
    ${cloud&&auth&&auth.currentUser?`<div style="margin-top:12px"><b>${esc(auth.currentUser.email||"")}</b></div>`:""}<button class="btn ghost" id="s_export">CSV ব্যাকআপ / Excel-এ খুলুন</button><div class="muted small" style="margin-top:6px">${cloud?t("syncCloud"):t("sync")}</div>
    <div class="stack"><button class="btn primary" id="s_ok">${t("save")}</button>${deferredInstall?`<button class="btn accent" id="s_install">${t("installApp")}</button>`:""}${cloud?`<button class="btn ghost" id="s_out">${t("signOut")}</button>`:`<button class="btn danger" id="s_reset">${t("reset")}</button>`}</div>`,
   sh=>{
-    sh.querySelector("#s_export").onclick=exportCSV;sh.querySelector("#s_ok").onclick=()=>{S.shop=sh.querySelector("#s_shop").value.trim()||t("app");S.pay=sh.querySelector("#s_pay").value.trim();S.phone=sh.querySelector("#s_phone").value.trim();S.addr=sh.querySelector("#s_addr").value.trim();S.memoNote=sh.querySelector("#s_note").value.trim();save();closeSheet();render()};
+    const dg=sh.querySelector("#s_dig");if(dg)dg.querySelectorAll("button").forEach(bt=>bt.onclick=()=>{digitsBn=bt.dataset.d==="bn";try{localStorage.setItem(KEY+"-digits",digitsBn?"bn":"en")}catch(e){}dg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===bt)));render()});sh.querySelector("#s_export").onclick=exportCSV;sh.querySelector("#s_ok").onclick=()=>{S.shop=sh.querySelector("#s_shop").value.trim()||t("app");S.pay=sh.querySelector("#s_pay").value.trim();S.phone=sh.querySelector("#s_phone").value.trim();S.addr=sh.querySelector("#s_addr").value.trim();S.memoNote=sh.querySelector("#s_note").value.trim();save();closeSheet();render()};
     const ib=sh.querySelector("#s_install");if(ib)ib.onclick=async()=>{try{deferredInstall.prompt();await deferredInstall.userChoice}catch(e){}deferredInstall=null;closeSheet()};const o=sh.querySelector("#s_out");if(o)o.onclick=()=>{closeSheet();auth.signOut()};const r=sh.querySelector("#s_reset");if(r)r.onclick=()=>{if(r.dataset.s){S=seed();cart=[];save();closeSheet();render()}else{r.dataset.s=1;r.textContent=t("yes")}};
   });
 }
