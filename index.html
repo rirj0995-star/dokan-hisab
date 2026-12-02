@@ -242,9 +242,9 @@ const dkey=ts=>{const d=new Date(ts);return d.getFullYear()+"-"+String(d.getMont
 /* ---------- data ---------- */
 const KEY="dokan-hisab-v1";
 try{digitsBn=localStorage.getItem(KEY+"-digits")==="bn"}catch(e){}
-function seed(){return {at:0,shop:"আমার দোকান",pay:"",nextNo:1,products:[],customers:[],bills:[],pays:[],purchases:[],expenses:[]}}
+function seed(){return {at:0,shop:"আমার দোকান",pay:"",nextNo:1,products:[],customers:[],bills:[],pays:[],purchases:[],expenses:[],staff:[],spays:[]}}
 function load(){
-  try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&o.products){o.purchases=o.purchases||[];o.expenses=o.expenses||[];
+  try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&o.products){o.purchases=o.purchases||[];o.expenses=o.expenses||[];o.staff=o.staff||[];o.spays=o.spays||[];
     if((o.bills||[]).some(b=>b.demo)||(o.customers||[]).some(c=>c.demo)){
       /* remove old sample bills, customers and sample items */
       o.bills=o.bills.filter(b=>!b.demo);o.pays=(o.pays||[]).filter(p=>!p.demo);o.customers=o.customers.filter(c=>!c.demo);
@@ -256,8 +256,8 @@ function load(){
 const CFG=window.FIREBASE_CONFIG||{};
 const cloud=!!(window.firebase&&CFG.apiKey&&!/PASTE/.test(CFG.apiKey));
 let userId=null,fdb=null,auth=null,metaSynced="",unsubs=[];
-const COLS=["products","bills","customers","pays","purchases","expenses"];
-const synced={products:{},bills:{},customers:{},pays:{},purchases:{},expenses:{}};
+const COLS=["products","bills","customers","pays","purchases","expenses","staff","spays"];
+const synced={products:{},bills:{},customers:{},pays:{},purchases:{},expenses:{},staff:{},spays:{}};
 const userDoc=()=>fdb.collection("users").doc(userId);
 function save(){
   S.at=Date.now();
@@ -599,10 +599,10 @@ function viewReport(){
 }
 
 
-function viewLedger(){const purchases=[...(S.purchases||[])].sort((a,b)=>b.ts-a.ts),expenses=[...(S.expenses||[])].sort((a,b)=>b.ts-a.ts);const spent=expenses.reduce((a,x)=>a+x.amount,0),buy=purchases.reduce((a,x)=>a+x.total,0);return `<div class="stats"><div class="card stat"><small>মাল কেনা</small><b>${money(buy)}</b></div><div class="card stat"><small>দোকানের খরচ</small><b>${money(spent)}</b></div></div><div class="two stack"><button class="btn primary" data-act="purchase">＋ মাল কিনুন</button><button class="btn accent" data-act="expense">＋ খরচ লিখুন</button></div><h2>মাল কেনার হিসাব</h2><div class="card">${purchases.slice(0,30).map(x=>`<div class="li"><div class="grow"><b>${esc(x.title||"মাল কেনা")}</b><div class="muted small">${new Date(x.ts).toLocaleDateString("bn-BD")} · ${esc(x.supplier||"")}</div></div><b>${money(x.total)}</b></div>`).join("")||`<div class="empty">কেনার হিসাব নেই</div>`}</div><h2>খরচের হিসাব</h2><div class="card">${expenses.slice(0,30).map(x=>`<div class="li"><div class="grow"><b>${esc(x.title)}</b><div class="muted small">${new Date(x.ts).toLocaleDateString("bn-BD")}</div></div><b>${money(x.amount)}</b></div>`).join("")||`<div class="empty">খরচ লেখা হয়নি</div>`}</div>`}
+function viewLedger(){const purchases=[...(S.purchases||[])].sort((a,b)=>b.ts-a.ts),expenses=[...(S.expenses||[])].sort((a,b)=>b.ts-a.ts);const spent=expenses.reduce((a,x)=>a+x.amount,0),buy=purchases.reduce((a,x)=>a+x.total,0);return `${staffCard()}<div class="stats"><div class="card stat"><small>মাল কেনা</small><b>${money(buy)}</b></div><div class="card stat"><small>দোকানের খরচ</small><b>${money(spent)}</b></div></div><div class="two stack"><button class="btn primary" data-act="purchase">＋ মাল কিনুন</button><button class="btn accent" data-act="expense">＋ খরচ লিখুন</button></div><h2>মাল কেনার হিসাব</h2><div class="card">${purchases.slice(0,30).map(x=>`<div class="li"><div class="grow"><b>${esc(x.title||"মাল কেনা")}</b><div class="muted small">${new Date(x.ts).toLocaleDateString("bn-BD")} · ${esc(x.supplier||"")}</div></div><b>${money(x.total)}</b></div>`).join("")||`<div class="empty">কেনার হিসাব নেই</div>`}</div><h2>খরচের হিসাব</h2><div class="card">${expenses.slice(0,30).map(x=>`<div class="li"><div class="grow"><b>${esc(x.title)}</b><div class="muted small">${new Date(x.ts).toLocaleDateString("bn-BD")}</div></div><b>${money(x.amount)}</b></div>`).join("")||`<div class="empty">খরচ লেখা হয়নি</div>`}</div>`}
 function purchaseSheet(){if(!S.products.length){toast("আগে পণ্য যোগ করুন");return}const opts=S.products.map(p=>`<option value="${p.id}">${esc(pname(p))}</option>`).join("");sheet(`<h3>মাল কেনার এন্ট্রি</h3><label>পণ্য</label><select id="pu_item">${opts}</select><div class="two"><div><label>পরিমাণ</label><input id="pu_qty" type="number" step="any" value="1"></div><div><label>প্রতি ইউনিট কেনা দাম</label><input id="pu_cost" type="number" step="any"></div></div><label>সরবরাহকারী</label><input id="pu_supplier"><label>বিবরণ</label><input id="pu_title" placeholder="যেমন: বাজার থেকে মাল"><div class="stack"><button class="btn primary" id="pu_save">সংরক্ষণ ও স্টক বাড়ান</button></div>`,sh=>{const sel=sh.querySelector("#pu_item"),ci=sh.querySelector("#pu_cost");const fill=()=>{const p=S.products.find(x=>x.id===sel.value);if(p&&!ci.dataset.t)ci.value=p.cost||""};sel.onchange=()=>{ci.dataset.t="";fill()};ci.oninput=()=>{ci.dataset.t="1"};fill();sh.querySelector("#pu_save").onclick=()=>{const p=S.products.find(x=>x.id===sh.querySelector("#pu_item").value),q=+sh.querySelector("#pu_qty").value,c=+sh.querySelector("#pu_cost").value;if(!p||!(q>0)||!(c>=0)){toast("পণ্য, পরিমাণ ও দাম ঠিক দিন");return}const x={id:"pu"+uid(),ts:Date.now(),pid:p.id,qty:q,cost:c,total:q*c,supplier:sh.querySelector("#pu_supplier").value.trim(),title:sh.querySelector("#pu_title").value.trim()};p.stock=(p.stock||0)+q;p.cost=c;S.purchases.push(x);save();closeSheet();render();toast("স্টক আপডেট হয়েছে")}})}
 function expenseSheet(){sheet(`<h3>দোকানের খরচ</h3><label>খরচের নাম</label><input id="ex_title" placeholder="ভাড়া, বিদ্যুৎ, যাতায়াত"><label>টাকা</label><input id="ex_amount" type="number" inputmode="decimal"><div class="stack"><button class="btn primary" id="ex_save">সংরক্ষণ</button></div>`,sh=>{sh.querySelector("#ex_save").onclick=()=>{const title=sh.querySelector("#ex_title").value.trim(),amount=+sh.querySelector("#ex_amount").value;if(!title||!(amount>0)){toast("নাম ও টাকার পরিমাণ দিন");return}S.expenses.push({id:"ex"+uid(),ts:Date.now(),title,amount});save();closeSheet();render()}})}
-function exportCSV(){const rows=[["Type","Date","Number/Name","Amount","Details"],...S.bills.map(b=>["Sale",new Date(b.ts).toISOString(),b.no,b.total,b.method]),...(S.purchases||[]).map(x=>["Purchase",new Date(x.ts).toISOString(),x.title||x.supplier,x.total,x.qty+" × "+x.cost]),...(S.expenses||[]).map(x=>["Expense",new Date(x.ts).toISOString(),x.title,x.amount,""]),...S.products.map(p=>["Stock",new Date().toISOString(),p.name,p.stock,(p.cost||0)+" cost"] )];const csv=rows.map(r=>r.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="dokan-hisab-backup.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("CSV ব্যাকআপ ডাউনলোড হচ্ছে")}
+function exportCSV(){const rows=[["Type","Date","Number/Name","Amount","Details"],...S.bills.map(b=>["Sale",new Date(b.ts).toISOString(),b.no,b.total,b.method]),...(S.purchases||[]).map(x=>["Purchase",new Date(x.ts).toISOString(),x.title||x.supplier,x.total,x.qty+" × "+x.cost]),...(S.expenses||[]).map(x=>["Expense",new Date(x.ts).toISOString(),x.title,x.amount,""]),...(S.spays||[]).map(x=>["Salary-"+x.kind,new Date(x.ts).toISOString(),(S.staff.find(z=>z.id===x.sid)||{}).name||"",x.amount,x.note||""]),...S.products.map(p=>["Stock",new Date().toISOString(),p.name,p.stock,(p.cost||0)+" cost"] )];const csv=rows.map(r=>r.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="dokan-hisab-backup.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("CSV ব্যাকআপ ডাউনলোড হচ্ছে")}
 
 /* ---------- render ---------- */
 function render(){
@@ -648,6 +648,12 @@ document.addEventListener("click",e=>{
     case"newitem":productForm({});break;
     case"barcodes":barcodeSheet();break;
     case"manualmemo":manualMemoSheet();break;
+    case"staff":staffSheet();break;
+    case"staffnew":staffForm();break;
+    case"staffopen":staffDetail(el.dataset.id);break;
+    case"staffedit":staffForm(S.staff.find(x=>x.id===el.dataset.id));break;
+    case"sentry":staffEntry(el.dataset.id,el.dataset.k);break;
+    case"sdel":if(el.dataset.sure){const x=S.spays.find(z=>z.id===el.dataset.id);if(x){S.spays=S.spays.filter(z=>z.id!==x.id);if(x.eid)S.expenses=S.expenses.filter(z=>z.id!==x.eid);save();render();staffDetail(el.dataset.s)}}else{el.dataset.sure="1";el.style.width="auto";el.style.padding="0 10px";el.textContent=t("sure")}break;
     case"purchase":purchaseSheet();break;
     case"expense":expenseSheet();break;
     case"edit":productForm(S.products.find(p=>p.id===el.dataset.id));break;
@@ -981,6 +987,89 @@ function manualMemoSheet(){
   });
 }
 
+/* ---------- staff & salary ---------- */
+const TT=(b,e)=>lang==="bn"?b:e;
+const mIdx=ts=>{const d=new Date(ts);return d.getFullYear()*12+d.getMonth()};
+const dateTs=v=>{const [y,m,d]=(v||dkey(Date.now())).split("-").map(Number),n=new Date();return new Date(y,m-1,d,n.getHours(),n.getMinutes()).getTime()};
+const fmtD=ts=>new Date(ts).toLocaleDateString(LOC(),{day:"numeric",month:"short",year:"numeric"});
+function staffCalc(s){
+  const months=Math.max(0,mIdx(s.left||Date.now())-mIdx(s.joined||Date.now())+1);
+  let bonus=0,cut=0,paid=0;(S.spays||[]).forEach(x=>{if(x.sid!==s.id)return;if(x.kind==="bonus")bonus+=x.amount;else if(x.kind==="cut")cut+=x.amount;else paid+=x.amount});
+  const earned=Math.round(((s.salary||0)*months+bonus-cut)*100)/100;
+  return{months,earned,paid,bal:Math.round((earned-paid)*100)/100,bonus,cut};
+}
+function staffTotals(){
+  const list=S.staff||[],active=list.filter(x=>!x.left);let owed=0,adv=0;
+  list.forEach(x=>{const c=staffCalc(x);if(c.bal>0)owed+=c.bal;else adv-=c.bal});
+  const m=mIdx(Date.now());let paidM=0;(S.spays||[]).forEach(x=>{if(x.kind==="pay"&&mIdx(x.ts)===m)paidM+=x.amount});
+  return{n:active.length,all:list.length,monthly:active.reduce((a,x)=>a+(x.salary||0),0),owed:Math.round(owed*100)/100,adv:Math.round(adv*100)/100,paidM};
+}
+const balTag=b=>b>0?`<b style="color:var(--bad)">${TT("পাবেন","To pay")} ${money(b)}</b>`:b<0?`<b style="color:var(--good)">${TT("অগ্রিম","Advance")} ${money(-b)}</b>`:`<span class="muted">${TT("মিটে গেছে","Settled")}</span>`;
+function staffCard(){
+  const a=staffTotals();
+  return `<button class="card pad row" data-act="staff" style="width:100%;text-align:left;cursor:pointer;margin-bottom:12px"><span class="grow"><b style="display:inline-flex;align-items:center;gap:6px">${ic("user",18)}${TT("কর্মচারী ও বেতন","Staff & salary")}</b><div class="muted small">${a.all?`${num(a.n,0)} ${TT("জন কর্মচারী","staff")} · ${TT("মোট পাবেন","Owed")} ${money(a.owed)}`:TT("কর্মচারী যোগ করুন","Add your staff")}</div></span><span aria-hidden="true">›</span></button>`;
+}
+function staffSheet(){
+  const a=staffTotals(),list=[...(S.staff||[])].sort((x,y)=>(x.left?1:0)-(y.left?1:0)||String(x.name).localeCompare(String(y.name)));
+  sheet(`<div class="row"><h3 class="grow" style="margin:0">${TT("কর্মচারী ও বেতন","Staff & salary")}</h3><button class="icon-btn" data-act="close" aria-label="${t("close")}">${ic("x",18)}</button></div>
+   <div class="stats" style="margin-top:10px"><div class="card stat"><small>${TT("মোট কর্মচারী","Staff")}</small><b>${num(a.n,0)} ${TT("জন","")}</b></div><div class="card stat"><small>${TT("মাসিক বেতন (মোট)","Monthly payroll")}</small><b>${money(a.monthly)}</b></div></div>
+   <div class="stats"><div class="card stat"><small>${TT("এই মাসে দিয়েছেন","Paid this month")}</small><b>${money(a.paidM)}</b></div><div class="card stat"><small>${TT("মোট পাবেন (বাকি)","Total owed")}</small><b style="color:var(--bad)">${money(a.owed)}</b></div></div>
+   ${a.adv>0?`<div class="muted small" style="margin-top:6px">${TT("অগ্রিম দেওয়া আছে","Advances given")}: ${money(a.adv)}</div>`:""}
+   <button class="btn primary" data-act="staffnew" style="width:100%;margin-top:12px">${ic("plus",18)}${TT("নতুন কর্মচারী","New staff")}</button>
+   <div class="card" style="margin-top:10px">${list.map(x=>{const c=staffCalc(x);return `<div class="li" data-act="staffopen" data-id="${x.id}" style="cursor:pointer"><div class="grow"><b>${esc(x.name)}</b> ${x.left?`<span class="tag due">${TT("ছেড়ে গেছেন","Left")}</span>`:""}<div class="muted small">${esc(x.role||"")}${x.role?" · ":""}${TT("মাসিক","Monthly")} ${money(x.salary||0)}</div></div><div class="right">${balTag(c.bal)}</div></div>`}).join("")||`<div class="empty">${ic("user",34)}<div>${TT("এখনো কোনো কর্মচারী নেই","No staff yet")}</div></div>`}</div>`);
+}
+function staffForm(x){
+  const e=!!x,v=x||{};
+  sheet(`<h3>${e?TT("কর্মচারীর তথ্য","Staff details"):TT("নতুন কর্মচারী","New staff")}</h3>
+   <label for="sf_n">${TT("নাম","Name")}</label><input id="sf_n" value="${esc(v.name||"")}" autocomplete="off">
+   <div class="two"><div><label for="sf_p">${TT("ফোন","Phone")}</label><input id="sf_p" type="tel" inputmode="tel" value="${esc(v.phone||"")}"></div><div><label for="sf_r">${TT("কাজ / পদ","Role")}</label><input id="sf_r" value="${esc(v.role||"")}" placeholder="${TT("যেমন: সেলসম্যান","e.g. Salesman")}"></div></div>
+   <div class="two"><div><label for="sf_s">${TT("মাসিক বেতন","Monthly salary")}</label><input id="sf_s" type="number" inputmode="decimal" min="0" value="${v.salary??""}"></div><div><label for="sf_j">${TT("কাজে যোগ দেওয়ার তারিখ","Joining date")}</label><input id="sf_j" type="date" value="${dkey(v.joined||Date.now())}"></div></div>
+   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sf_l" ${v.left?"checked":""} style="width:auto"> ${TT("কাজ ছেড়ে দিয়েছেন","Has left")}</label>
+   <input id="sf_ld" type="date" value="${dkey(v.left||Date.now())}" style="margin-top:6px;${v.left?"":"display:none"}">
+   <div class="muted small" style="margin-top:6px">${TT("যোগ দেওয়ার মাস থেকে প্রতি মাসের বেতন নিজে থেকে হিসাবে যোগ হয়।","Salary is added automatically every month from the joining month.")}</div>
+   <div class="two stack">${e?`<button class="btn danger" id="sf_del">${t("delete")}</button>`:`<button class="btn ghost" data-act="staff">${t("cancel")}</button>`}<button class="btn primary" id="sf_ok">${t("save")}</button></div>`,
+  sh=>{
+    const ck=sh.querySelector("#sf_l"),ld=sh.querySelector("#sf_ld");ck.onchange=()=>{ld.style.display=ck.checked?"":"none"};
+    sh.querySelector("#sf_ok").onclick=()=>{
+      const o={name:sh.querySelector("#sf_n").value.trim(),phone:sh.querySelector("#sf_p").value.trim(),role:sh.querySelector("#sf_r").value.trim(),salary:parseFloat(sh.querySelector("#sf_s").value),joined:dateTs(sh.querySelector("#sf_j").value),left:ck.checked?dateTs(ld.value):null};
+      if(!o.name||!(o.salary>=0)||isNaN(o.salary)){toast(TT("নাম ও মাসিক বেতন দিন","Enter name and monthly salary"));return}
+      if(e)Object.assign(x,o);else{x={id:"st"+uid(),...o};S.staff.push(x)}
+      save();render();staffDetail(x.id);
+    };
+    const d=sh.querySelector("#sf_del");if(d)d.onclick=()=>{
+      if(!d.dataset.sure){d.dataset.sure="1";d.textContent=t("sure");return}
+      S.staff=S.staff.filter(z=>z.id!==x.id);S.spays=S.spays.filter(z=>z.sid!==x.id);save();render();staffSheet();
+    };
+  });
+}
+function staffDetail(id){
+  const x=S.staff.find(z=>z.id===id);if(!x){staffSheet();return}
+  const c=staffCalc(x),hist=S.spays.filter(z=>z.sid===id).sort((a,b)=>b.ts-a.ts);
+  const kl={pay:TT("বেতন/অগ্রিম দিলাম","Paid"),bonus:TT("বোনাস যোগ","Bonus"),cut:TT("কর্তন","Deduction")};
+  sheet(`<div class="row"><button class="icon-btn" data-act="staff" aria-label="${t("back")||"Back"}">‹</button><div class="grow"><h3 style="margin:0">${esc(x.name)}</h3><div class="muted small">${esc(x.role||"")}${x.role&&x.phone?" · ":""}${x.phone?`<a href="tel:${esc(x.phone)}" style="color:inherit">${esc(x.phone)}</a>`:""}</div></div><button class="icon-btn" data-act="staffedit" data-id="${id}" aria-label="${t("editCust")}">${ic("edit",18)}</button><button class="icon-btn" data-act="close" aria-label="${t("close")}">${ic("x",18)}</button></div>
+   <div class="card pad" style="margin-top:10px;text-align:center"><div class="muted small">${c.bal>0?TT("আপনি তাকে দেবেন","You owe"):c.bal<0?TT("অগ্রিম দেওয়া আছে","Advance given"):TT("হিসাব মেটানো","All settled")}</div><b style="font-size:28px;color:${c.bal>0?"var(--bad)":"var(--good)"}">${money(Math.abs(c.bal))}</b></div>
+   <div class="stats" style="margin-top:8px"><div class="card stat"><small>${TT("মাসিক বেতন","Monthly")}</small><b>${money(x.salary||0)}</b></div><div class="card stat"><small>${TT("এ পর্যন্ত হয়েছে","Earned so far")} (${num(c.months,0)} ${TT("মাস","mo")})</small><b>${money(c.earned)}</b></div></div>
+   <div class="muted small" style="margin-top:6px">${TT("মোট দিয়েছেন","Total paid")}: ${money(c.paid)} · ${TT("যোগ দিয়েছেন","Joined")}: ${fmtD(x.joined||Date.now())}${x.left?` · ${TT("ছেড়েছেন","Left")}: ${fmtD(x.left)}`:""}</div>
+   <div class="stack"><button class="btn primary big" data-act="sentry" data-k="pay" data-id="${id}">${ic("check",18)}${kl.pay}</button><div class="two"><button class="btn" data-act="sentry" data-k="bonus" data-id="${id}">${ic("plus",16)}${kl.bonus}</button><button class="btn" data-act="sentry" data-k="cut" data-id="${id}">${ic("minus",16)}${kl.cut}</button></div></div>
+   <h2>${TT("লেনদেনের তালিকা","History")}</h2><div class="card">${hist.map(z=>`<div class="li"><div class="grow"><b>${kl[z.kind]||z.kind}</b><div class="muted small">${fmtD(z.ts)}${z.note?" · "+esc(z.note):""}</div></div><b style="color:${z.kind==="pay"?"var(--bad)":z.kind==="bonus"?"var(--good)":"var(--muted)"}">${z.kind==="cut"?"−":""}${money(z.amount)}</b><button class="icon-btn" style="width:32px;height:32px" data-act="sdel" data-id="${z.id}" data-s="${id}" aria-label="${t("delete")}">${ic("trash",15)}</button></div>`).join("")||`<div class="empty">${TT("এখনো কোনো লেনদেন নেই","No entries yet")}</div>`}</div>`);
+}
+function staffEntry(id,kind){
+  const x=S.staff.find(z=>z.id===id);if(!x)return;const c=staffCalc(x);
+  const title={pay:TT("বেতন / অগ্রিম দিলাম","Pay salary / advance"),bonus:TT("বোনাস / ওভারটাইম যোগ","Add bonus / overtime"),cut:TT("কর্তন / জরিমানা","Deduction")}[kind];
+  sheet(`<h3>${title}</h3><div class="muted small">${esc(x.name)}${kind==="pay"&&c.bal>0?` · ${TT("পাবেন","Owed")} ${money(c.bal)}`:""}</div>
+   <label for="se_a">${TT("টাকা","Amount")}</label><input id="se_a" type="number" inputmode="decimal" min="0" value="${kind==="pay"&&c.bal>0?c.bal:""}">
+   <label for="se_d">${TT("তারিখ","Date")}</label><input id="se_d" type="date" value="${dkey(Date.now())}">
+   <label for="se_n">${TT("বিবরণ (ঐচ্ছিক)","Note (optional)")}</label><input id="se_n" autocomplete="off">
+   ${kind==="pay"?`<div class="muted small" style="margin-top:6px">${TT("এই টাকা দোকানের খরচ ও রিপোর্টের লাভ-ক্ষতিতেও যোগ হবে।","This also counts as a shop expense in your report.")}</div>`:""}
+   <div class="two stack"><button class="btn ghost" data-act="staffopen" data-id="${id}">${t("cancel")}</button><button class="btn primary" id="se_ok">${t("save")}</button></div>`,
+  sh=>{sh.querySelector("#se_ok").onclick=()=>{
+    const amount=parseFloat(sh.querySelector("#se_a").value);if(!(amount>0)){toast(TT("টাকার পরিমাণ দিন","Enter an amount"));return}
+    const ts=dateTs(sh.querySelector("#se_d").value),y={id:"sp"+uid(),sid:id,ts,kind,amount,note:sh.querySelector("#se_n").value.trim()};
+    if(kind==="pay"){const ex={id:"ex"+uid(),ts,title:TT("বেতন: ","Salary: ")+x.name,amount,sal:true};S.expenses.push(ex);y.eid=ex.id}
+    S.spays.push(y);save();render();staffDetail(id);
+  }});
+}
+
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
 window.addEventListener("appinstalled",()=>{deferredInstall=null});
@@ -1002,7 +1091,7 @@ function settings(){
 
 /* ---------- auth + cloud ---------- */
 try{const l=localStorage.getItem(KEY+"-lang");if(l==="en"||l==="bn")lang=l}catch(e){}
-const emptyS=()=>({at:0,shop:"আমার দোকান",pay:"",nextNo:1,products:[],customers:[],bills:[],pays:[],purchases:[],expenses:[]});
+const emptyS=()=>({at:0,shop:"আমার দোকান",pay:"",nextNo:1,products:[],customers:[],bills:[],pays:[],purchases:[],expenses:[],staff:[],spays:[]});
 function authMsg(e){
   const m={"auth/invalid-email":"badEmail","auth/user-not-found":"noUser","auth/wrong-password":"noUser","auth/invalid-credential":"noUser","auth/email-already-in-use":"inUse","auth/weak-password":"weak","auth/network-request-failed":"netErr"};
   return t(m[e&&e.code]||"authErr");
